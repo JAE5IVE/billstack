@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Plus, Trash2, Save, FileText, AlertCircle } from 'lucide-react';
-import { Invoice, InvoiceItem } from '../types';
+import { Invoice, InvoiceItem, CurrencyCode, CURRENCY_SYMBOLS } from '../types';
 
 interface InvoiceModalProps {
   isOpen: boolean;
@@ -22,19 +22,21 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, onS
     client: { name: '', email: '', address: '' },
     items: [{ id: Math.random().toString(), name: '', quantity: 1, price: 0 }],
     status: 'Pending',
+    currency: 'GBP',
     dueDate: new Date().toISOString().split('T')[0],
     createdAt: new Date().toISOString().split('T')[0],
   });
 
   useEffect(() => {
     if (editInvoice) {
-      setFormData(editInvoice);
+      setFormData({ ...editInvoice, currency: editInvoice.currency || 'GBP' });
     } else {
       setFormData({
         description: '',
         client: { name: '', email: '', address: '' },
         items: [{ id: Math.random().toString(), name: '', quantity: 1, price: 0 }],
         status: 'Pending',
+        currency: 'GBP',
         dueDate: new Date().toISOString().split('T')[0],
         createdAt: new Date().toISOString().split('T')[0],
       });
@@ -216,6 +218,19 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, onS
                       <option>Net 1 Day</option>
                     </select>
                   </div>
+                  <div>
+                    <label className="block text-slate-500 dark:text-slate-400 text-sm mb-2 font-medium">Currency</label>
+                    <select 
+                      value={formData.currency}
+                      onChange={(e) => setFormData({ ...formData, currency: e.target.value as CurrencyCode })}
+                      className="w-full bg-white dark:bg-[#1E2139] border border-slate-200 dark:border-slate-800 rounded-lg p-3 dark:text-white outline-none transition-all focus:ring-2 focus:ring-indigo-500"
+                    >
+                      <option value="GBP">GBP (£)</option>
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="NGN">NGN (₦)</option>
+                    </select>
+                  </div>
                   <div className="col-span-full">
                     <label className={`block text-sm mb-2 font-medium ${errors.description ? 'text-red-500' : 'text-slate-500 dark:text-slate-400'}`}>
                       Project Description
@@ -269,7 +284,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, onS
                       <div className="col-span-3 md:col-span-2">
                         <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Total</label>
                         <div className="p-3 text-slate-500 dark:text-slate-400 font-bold text-right pt-4">
-                          £{(item.quantity * item.price).toFixed(2)}
+                          {CURRENCY_SYMBOLS[formData.currency || 'GBP']}{(item.quantity * item.price).toFixed(2)}
                         </div>
                       </div>
                       <div className="col-span-1 flex justify-center pb-3">

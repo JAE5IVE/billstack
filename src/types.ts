@@ -13,6 +13,15 @@ export interface Client {
   address: string;
 }
 
+export type CurrencyCode = 'GBP' | 'USD' | 'EUR' | 'NGN';
+
+export const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+  GBP: '£',
+  USD: '$',
+  EUR: '€',
+  NGN: '₦'
+};
+
 export interface Invoice {
   id: string;
   createdAt: string;
@@ -22,4 +31,5 @@ export interface Invoice {
   items: InvoiceItem[];
   status: InvoiceStatus;
   total: number;
+  currency: CurrencyCode;
 }

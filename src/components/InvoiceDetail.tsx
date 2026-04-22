@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Invoice } from '../types';
+import { Invoice, CURRENCY_SYMBOLS } from '../types';
 import { StatusBadge } from './StatusBadge';
 import { ArrowLeft, Printer, Send, Trash2, Edit } from 'lucide-react';
 
@@ -19,6 +19,8 @@ export const InvoiceDetail: React.FC<InvoiceDetailProps> = ({
   onDelete, 
   onMarkPaid 
 }) => {
+  const currencySymbol = CURRENCY_SYMBOLS[invoice.currency || 'GBP'];
+
   return (
     <motion.div
       initial={{ opacity: 0, x: 20 }}
@@ -117,8 +119,8 @@ export const InvoiceDetail: React.FC<InvoiceDetailProps> = ({
                 <tr key={item.id} className="dark:text-white border-t border-slate-100 dark:border-slate-800">
                   <td className="p-6 font-bold">{item.name}</td>
                   <td className="p-6 text-center text-slate-500 dark:text-slate-400 font-bold">{item.quantity}</td>
-                  <td className="p-6 text-right text-slate-500 dark:text-slate-400 font-bold">£{item.price.toFixed(2)}</td>
-                  <td className="p-6 text-right font-bold">£{(item.quantity * item.price).toFixed(2)}</td>
+                  <td className="p-6 text-right text-slate-500 dark:text-slate-400 font-bold">{currencySymbol}{item.price.toFixed(2)}</td>
+                  <td className="p-6 text-right font-bold">{currencySymbol}{(item.quantity * item.price).toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -126,7 +128,7 @@ export const InvoiceDetail: React.FC<InvoiceDetailProps> = ({
         </div>
         <div className="bg-slate-900 dark:bg-[#0C0E16] p-8 md:p-12 rounded-b-xl flex items-center justify-between text-white">
           <span className="font-medium">Amount Due</span>
-          <span className="text-3xl font-bold">£{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+          <span className="text-3xl font-bold">{currencySymbol}{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
         </div>
 
         <div className="mt-12 flex flex-wrap gap-4 pt-8 border-t border-slate-100 dark:border-slate-800">

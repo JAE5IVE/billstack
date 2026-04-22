@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatsCard } from './StatsCard';
 import { InvoiceListItem } from './InvoiceListItem';
-import { Invoice } from '../types';
+import { Invoice, CURRENCY_SYMBOLS, CurrencyCode } from '../types';
 import { TrendingUp, Clock, FileCheck, AlertCircle } from 'lucide-react';
 
 interface DashboardProps {
@@ -17,6 +17,16 @@ export const Dashboard: React.FC<DashboardProps> = ({ invoices, onSelectInvoice 
   const paidCount = invoices.filter(inv => inv.status === 'Paid').length;
   const overdueCount = invoices.filter(inv => inv.status === 'Overdue').length;
 
+  const totalItems = invoices.reduce((sum, inv) => sum + inv.items.length, 0);
+  const uniqueClients = new Set(invoices.map(inv => inv.client.email)).size;
+
+  // Determine which currency symbol to show on dashboard. 
+  // If all are the same, use that. Otherwise default to GBP.
+  const currencies = new Set<CurrencyCode>(invoices.map(inv => inv.currency || 'GBP'));
+  const dashboardSymbol = currencies.size === 1 
+    ? CURRENCY_SYMBOLS[Array.from(currencies)[0]] 
+    : (invoices.length > 0 ? 'Σ' : '£'); // Σ as mixed/total or default £
+
   return (
     <div className="space-y-8">
       <div>
@@ -27,13 +37,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ invoices, onSelectInvoice 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatsCard 
           title="Total Invoiced" 
-          value={`£${totalInvoiced.toLocaleString()}`} 
+          value={`${dashboardSymbol}${totalInvoiced.toLocaleString()}`} 
           icon={TrendingUp} 
           color="bg-indigo-100 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400"
         />
         <StatsCard 
           title="Pending Amount" 
-          value={`£${pendingAmount.toLocaleString()}`} 
+          value={`${dashboardSymbol}${pendingAmount.toLocaleString()}`} 
           icon={Clock} 
           color="bg-orange-100 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400"
         />
@@ -62,7 +72,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ invoices, onSelectInvoice 
               <InvoiceListItem 
                 key={invoice.id} 
                 invoice={invoice} 
-                onClick={onSelectInvoice} 
+                onSelect={onSelectInvoice} 
               />
             ))}
           </div>
@@ -73,17 +83,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ invoices, onSelectInvoice 
           <div className="space-y-6">
             <div className="flex justify-between items-center">
               <span className="text-slate-500 dark:text-slate-400">Total Items</span>
-              <span className="font-bold dark:text-white">24</span>
+              <span className="font-bold dark:text-white">{totalItems}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-500 dark:text-slate-400">Total Clients</span>
-              <span className="font-bold dark:text-white">12</span>
+              <span className="font-bold dark:text-white">{uniqueClients}</span>
             </div>
             <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
               <div className="bg-indigo-50 dark:bg-indigo-900/10 p-4 rounded-xl">
                 <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium mb-1">Your next payout</p>
-                <p className="text-2xl font-bold text-indigo-900 dark:text-indigo-100">£4,250.00</p>
-                <p className="text-xs text-slate-500 mt-2">Expected on Oct 24, 2023</p>
+                <p className="text-2xl font-bold text-indigo-900 dark:text-indigo-100">{dashboardSymbol}{totalInvoiced.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                <p className="text-xs text-slate-500 mt-2">Expected on -</p>
               </div>
             </div>
           </div>

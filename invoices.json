@@ -1,23 +1,30 @@
 [
   {
-    "id": "RT3080",
-    "createdAt": "2023-08-19",
-    "dueDate": "2023-08-19",
-    "description": "Re-branding",
+    "description": "",
     "client": {
-      "name": "Jensen Huan",
-      "email": "jensenh@mail.com",
-      "address": "19 Union Terrace, London, E1 3EZ, UK"
+      "name": "",
+      "email": "",
+      "address": ""
     },
     "items": [
       {
-        "id": "1",
-        "name": "Brand Design",
+        "id": "0.41723414728145525",
+        "name": "fresh fish",
         "quantity": 1,
-        "price": 1800.9
+        "price": 20.07
+      },
+      {
+        "id": "0.8877890667046247",
+        "name": "bread",
+        "quantity": 1,
+        "price": 0
       }
     ],
-    "status": "Paid",
-    "total": 1800.9
+    "status": "Draft",
+    "currency": "NGN",
+    "dueDate": "2026-04-22",
+    "createdAt": "2026-04-22",
+    "total": 20.07,
+    "id": "ORQSRH"
   }
 ]

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Invoice } from '../types';
+import { Invoice, CURRENCY_SYMBOLS } from '../types';
 import { StatusBadge } from './StatusBadge';
 import { ChevronRight } from 'lucide-react';
 
@@ -10,6 +10,8 @@ interface InvoiceListItemProps {
 }
 
 export const InvoiceListItem: React.FC<InvoiceListItemProps> = ({ invoice, onSelect }) => {
+  const currencySymbol = CURRENCY_SYMBOLS[invoice.currency || 'GBP'];
+
   return (
     <motion.div
       layout
@@ -35,7 +37,7 @@ export const InvoiceListItem: React.FC<InvoiceListItemProps> = ({ invoice, onSel
       </div>
 
       <div className="flex-1 min-w-[100px] text-lg font-bold dark:text-white">
-        £{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+        {currencySymbol}{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}
       </div>
 
       <div className="w-[110px]">

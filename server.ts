@@ -9,24 +9,7 @@ const DB_PATH = path.join(__dirname, "invoices.json");
 
 // Initial data load/setup
 if (!fs.existsSync(DB_PATH)) {
-  const initialData = [
-    {
-      id: 'RT3080',
-      createdAt: '2023-08-19',
-      dueDate: '2023-08-19',
-      description: 'Re-branding',
-      client: {
-        name: 'Jensen Huang',
-        email: 'jensenh@mail.com',
-        address: '19 Union Terrace, London, E1 3EZ, UK'
-      },
-      items: [
-        { id: '1', name: 'Brand Design', quantity: 1, price: 1800.90 }
-      ],
-      status: 'Paid',
-      total: 1800.90
-    }
-  ];
+  const initialData: any[] = [];
   fs.writeFileSync(DB_PATH, JSON.stringify(initialData, null, 2));
 }
 
