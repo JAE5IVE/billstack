@@ -21,30 +21,30 @@ export const InvoiceListItem: React.FC<InvoiceListItemProps> = ({ invoice, onSel
       whileHover={{ y: -4, borderColor: '#6366f1' }}
       whileTap={{ scale: 0.98 }}
       onClick={() => onSelect(invoice)}
-      className="bg-white dark:bg-[#1E2139] p-4 md:p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4 cursor-pointer transition-all shadow-sm shadow-slate-200/50 dark:shadow-none"
+      className="bg-white dark:bg-[#1E2139] p-4 md:p-6 rounded-xl border border-slate-200 dark:border-slate-800 grid grid-cols-2 md:flex md:flex-wrap items-center gap-4 cursor-pointer transition-all shadow-sm shadow-slate-200/50 dark:shadow-none"
     >
-      <div className="flex-1 min-w-[120px]">
+      <div className="md:flex-1 order-1">
         <span className="text-slate-400 font-bold">#</span>
         <span className="dark:text-white font-bold">{invoice.id}</span>
       </div>
       
-      <div className="flex-1 min-w-[120px] text-slate-500 dark:text-slate-400 text-sm">
-        Due {new Date(invoice.dueDate).toLocaleDateString()}
+      <div className="md:flex-1 order-3 md:order-2 text-slate-500 dark:text-slate-400 text-sm">
+        <span className="md:hidden">Due </span>{new Date(invoice.dueDate).toLocaleDateString()}
       </div>
 
-      <div className="flex-1 min-w-[150px] dark:text-white">
+      <div className="md:flex-1 order-2 md:order-3 dark:text-white text-right md:text-left">
         {invoice.client.name}
       </div>
 
-      <div className="flex-1 min-w-[100px] text-lg font-bold dark:text-white">
+      <div className="md:flex-1 order-4 md:order-4 text-lg font-bold dark:text-white">
         {currencySymbol}{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}
       </div>
 
-      <div className="w-[110px]">
+      <div className="order-5 md:order-5 md:w-[110px] flex justify-end md:justify-center">
         <StatusBadge status={invoice.status} />
       </div>
 
-      <div className="text-indigo-600">
+      <div className="hidden md:block md:order-6 text-indigo-600">
         <ChevronRight size={20} />
       </div>
     </motion.div>

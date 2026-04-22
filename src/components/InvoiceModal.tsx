@@ -251,8 +251,8 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, onS
                 <h3 className="text-slate-400 font-bold text-xl">Item List</h3>
                 <div className="space-y-4">
                   {formData.items?.map((item, index) => (
-                    <div key={item.id} className="grid grid-cols-12 gap-4 items-end bg-slate-50 dark:bg-slate-800/20 p-4 rounded-xl">
-                      <div className="col-span-12 md:col-span-5">
+                    <div key={item.id} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end bg-slate-50 dark:bg-slate-800/20 p-4 md:p-4 rounded-xl relative group">
+                      <div className="md:col-span-12 lg:col-span-5 col-span-1">
                         <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Item Name</label>
                         <input 
                           type="text" 
@@ -261,37 +261,39 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, onS
                           className={`w-full bg-white dark:bg-[#1E2139] border ${errors[`item-name-${index}`] ? 'border-red-500' : 'border-slate-200 dark:border-slate-800'} rounded-lg p-3 dark:text-white outline-none transition-all focus:ring-2 focus:ring-indigo-500`}
                         />
                       </div>
-                      <div className="col-span-4 md:col-span-2">
-                        <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Qty.</label>
-                        <input 
-                          type="number" 
-                          value={item.quantity}
-                          min="1"
-                          onChange={(e) => updateItem(item.id, 'quantity', parseInt(e.target.value) || 0)}
-                          className="w-full bg-white dark:bg-[#1E2139] border border-slate-200 dark:border-slate-800 rounded-lg p-3 dark:text-white outline-none text-center focus:ring-2 focus:ring-indigo-500"
-                        />
-                      </div>
-                      <div className="col-span-4 md:col-span-2">
-                        <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Price</label>
-                        <input 
-                          type="number" 
-                          step="0.01"
-                          value={item.price}
-                          onChange={(e) => updateItem(item.id, 'price', parseFloat(e.target.value) || 0)}
-                          className="w-full bg-white dark:bg-[#1E2139] border border-slate-200 dark:border-slate-800 rounded-lg p-3 dark:text-white outline-none text-right focus:ring-2 focus:ring-indigo-500"
-                        />
-                      </div>
-                      <div className="col-span-3 md:col-span-2">
-                        <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Total</label>
-                        <div className="p-3 text-slate-500 dark:text-slate-400 font-bold text-right pt-4">
-                          {CURRENCY_SYMBOLS[formData.currency || 'GBP']}{(item.quantity * item.price).toFixed(2)}
+                      <div className="grid grid-cols-3 md:col-span-12 lg:col-span-6 gap-4">
+                        <div>
+                          <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Qty.</label>
+                          <input 
+                            type="number" 
+                            value={item.quantity}
+                            min="1"
+                            onChange={(e) => updateItem(item.id, 'quantity', parseInt(e.target.value) || 0)}
+                            className="w-full bg-white dark:bg-[#1E2139] border border-slate-200 dark:border-slate-800 rounded-lg p-3 dark:text-white outline-none text-center focus:ring-2 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Price</label>
+                          <input 
+                            type="number" 
+                            step="0.01"
+                            value={item.price}
+                            onChange={(e) => updateItem(item.id, 'price', parseFloat(e.target.value) || 0)}
+                            className="w-full bg-white dark:bg-[#1E2139] border border-slate-200 dark:border-slate-800 rounded-lg p-3 dark:text-white outline-none text-right focus:ring-2 focus:ring-indigo-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-slate-500 dark:text-slate-400 text-xs mb-2 font-bold uppercase">Total</label>
+                          <div className="p-3 text-slate-900 dark:text-white font-bold text-right truncate">
+                            {CURRENCY_SYMBOLS[formData.currency || 'GBP']}{(item.quantity * item.price).toFixed(2)}
+                          </div>
                         </div>
                       </div>
-                      <div className="col-span-1 flex justify-center pb-3">
+                      <div className="md:col-span-12 lg:col-span-1 flex justify-end md:justify-center">
                         <button 
                           type="button" 
                           onClick={() => removeItem(item.id)}
-                          className="text-slate-400 hover:text-red-500 transition-colors"
+                          className="p-2 text-slate-400 hover:text-red-500 transition-colors bg-red-50 dark:bg-red-900/10 md:bg-transparent rounded-lg"
                           aria-label="Remove item"
                         >
                           <Trash2 size={20} />

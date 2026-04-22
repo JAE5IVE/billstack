@@ -104,31 +104,52 @@ export const InvoiceDetail: React.FC<InvoiceDetailProps> = ({
           </div>
         </div>
 
-        <div className="bg-slate-50 dark:bg-[#252945] rounded-t-xl overflow-hidden mt-8">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="text-slate-500 dark:text-slate-400 text-sm">
-                <th className="p-6 font-medium">Item Name</th>
-                <th className="p-6 font-medium text-center">QTY.</th>
-                <th className="p-6 font-medium text-right">Price</th>
-                <th className="p-6 font-medium text-right">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {invoice.items.map((item) => (
-                <tr key={item.id} className="dark:text-white border-t border-slate-100 dark:border-slate-800">
-                  <td className="p-6 font-bold">{item.name}</td>
-                  <td className="p-6 text-center text-slate-500 dark:text-slate-400 font-bold">{item.quantity}</td>
-                  <td className="p-6 text-right text-slate-500 dark:text-slate-400 font-bold">{currencySymbol}{item.price.toFixed(2)}</td>
-                  <td className="p-6 text-right font-bold">{currencySymbol}{(item.quantity * item.price).toFixed(2)}</td>
+        <div className="mt-8">
+          {/* Desktop Table View */}
+          <div className="hidden md:block bg-slate-50 dark:bg-[#252945] rounded-t-xl overflow-hidden">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="text-slate-500 dark:text-slate-400 text-sm">
+                  <th className="p-6 font-medium">Item Name</th>
+                  <th className="p-6 font-medium text-center">QTY.</th>
+                  <th className="p-6 font-medium text-right">Price</th>
+                  <th className="p-6 font-medium text-right">Total</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="bg-slate-900 dark:bg-[#0C0E16] p-8 md:p-12 rounded-b-xl flex items-center justify-between text-white">
-          <span className="font-medium">Amount Due</span>
-          <span className="text-3xl font-bold">{currencySymbol}{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+              </thead>
+              <tbody>
+                {invoice.items.map((item) => (
+                  <tr key={item.id} className="dark:text-white border-t border-slate-100 dark:border-slate-800">
+                    <td className="p-6 font-bold">{item.name}</td>
+                    <td className="p-6 text-center text-slate-500 dark:text-slate-400 font-bold">{item.quantity}</td>
+                    <td className="p-6 text-right text-slate-500 dark:text-slate-400 font-bold">{currencySymbol}{item.price.toFixed(2)}</td>
+                    <td className="p-6 text-right font-bold">{currencySymbol}{(item.quantity * item.price).toFixed(2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile List View */}
+          <div className="md:hidden space-y-4 bg-slate-50 dark:bg-[#252945] p-6 rounded-t-xl">
+            {invoice.items.map((item) => (
+              <div key={item.id} className="flex justify-between items-center">
+                <div>
+                  <p className="font-bold dark:text-white">{item.name}</p>
+                  <p className="text-slate-500 dark:text-slate-400 font-bold">
+                    {item.quantity} x {currencySymbol}{item.price.toFixed(2)}
+                  </p>
+                </div>
+                <p className="font-bold dark:text-white">
+                  {currencySymbol}{(item.quantity * item.price).toFixed(2)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-slate-900 dark:bg-[#0C0E16] p-8 md:p-12 rounded-b-xl flex items-center justify-between text-white">
+            <span className="font-medium text-sm md:text-base">Amount Due</span>
+            <span className="text-2xl md:text-3xl font-bold">{currencySymbol}{invoice.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+          </div>
         </div>
 
         <div className="mt-12 flex flex-wrap gap-4 pt-8 border-t border-slate-100 dark:border-slate-800">
